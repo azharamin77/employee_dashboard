@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="HrDashboardMain">
+        <div class="oh_dashboards">
+            <div class="container-fluid o_hr_dashboard" style="#326f60 !important">
+            </div>
+        </div>
+    </t>
+    <t t-name="LoginEmployeeDetails">
+        <link rel="stylesheet" href="/hrms_dashboard/static/src/css/hrms_dashboard.css"/>
+        <div class="row main-section">
+            <div class="col-md-2 col-sm-2 dummy"></div>
+            <div class="col-md-2 col-sm-12 employee-prof" style="background-color: #17221D">
+                <div class="oh-card">
+                    <div class="oh-media">
+                        <div class="employee-icon" style="height: auto; background-color: #17221D;">
+                            <img class="align-self-center mx-auto mt-4 border border-5" style="width: 70%; padding: 0.2rem;" alt="" t-att-src="'data:image/png;base64,'+widget.login_employee['image_1920']"/>
+                        </div>
+                        <div class="media-body employee-name mt-4">
+                            <h2 class="display-6 font-weight-bold" style="color: #00ffdb;">
+                                <t t-esc="widget.login_employee['name']"/>
+                            </h2>
+                            <t t-if="widget.login_employee['job_id']">
+                                <p class="" style="background: #1407265e; color: #6aff8f">
+                                    <t t-esc="widget.login_employee['job_id'][1]"/>
+                                </p>
+                            </t>
+                            <t t-if="!widget.login_employee['job_id']">
+                                <p class="text-light" style="color:#b6b6b6 !important">Add job title</p>
+                            </t>
+                        </div>
+                        <div class="employee-details">
+                            <div class="employee-gender">
+                                <t t-if="widget.login_employee['gender'] == 'male'">
+                                    <p>
+                                        <i class="fa fa-mars"></i>
+                                    </p>
+                                    <p class="text-light">Male</p>
+                                </t>
+                                <t t-if="widget.login_employee['gender'] == 'female'">
+                                    <p>
+                                        <i class="fa fa-venus"></i>
+                                    </p>
+                                    <p class="text-light">Female</p>
+                                </t>
+                                <t t-if="widget.login_employee['gender'] == 'other'">
+                           Other
+                                    <p class="text-light">Other</p>
+                                </t>
+                                <t t-if="!widget.login_employee['gender']">
+                                    <p class="text-light" style="color:#b6b6b6 !important"><b>Gender</b></p>
+                                    <p class="text-light" style="color:#b6b6b6 !important">---</p>
+                                </t>
+
+
+                            </div>
+                            <div class="employee-age">
+                                <t t-if="widget.login_employee['age']">
+                                    <p class="text-light">
+                                        <t t-esc="widget.login_employee['age']"/>
+                                    </p>
+                                    <p>Age</p>
+                                </t>
+                                <t t-if="!widget.login_employee['age']">
+                                    <p class="text-light" style="color:#b6b6b6 !important"><b>DOB</b></p>
+                                    <p style="color:#b6b6b6 !important">--/--/----</p>
+                                </t>
+                            </div>
+                            <div class="employee-experience">
+                                <t t-if="widget.login_employee['experience']">
+                                    <p class="text-light">Joined </p>
+                                    <p>
+                                        <t t-esc="widget.login_employee['experience']"/>
+                                    </p>
+                                    <p>Ago</p>
+                                </t>
+                                <t t-if="!widget.login_employee['experience']">
+                                    <p class="text-light" style="color:#b6b6b6 !important">Joined</p>
+                                    <p class="text-light" style="color:#b6b6b6 !important">Date</p>
+                                    <p class="text-light" style="color:#b6b6b6 !important">--/--/----</p>
+                                </t>
+                            </div>
+                            <div class="employee-country">
+                                <t t-if="widget.login_employee['country_id']">
+                                    <p class="text-light"><b>Nationality</b></p>
+                                    <p class="text-light">
+                                        <t t-esc="widget.login_employee['country_id'][1]"/>
+                                    </p>
+                                </t>
+                                <t t-if="!widget.login_employee['country_id']">
+                                    <p class="text-light" style="color:#b6b6b6 !important"><b>Nationality</b></p>
+                                    <p style="color:#b6b6b6 !important">- - -</p>
+                                </t>
+                            </div>
+                            <div class="employee-mobile">
+                                <t t-if="widget.login_employee['mobile_phone']">
+                                    <p><b>Mobile</b></p>
+                                    <p class="text-light">
+                                        <t t-esc="widget.login_employee['mobile_phone']"/>
+                                    </p>
+                                </t>
+                                <t t-if="!widget.login_employee['mobile_phone']">
+                                    <p class="text-light" style="color:#b6b6b6 !important"><b>Mobile</b></p>
+                                    <p style="color:#b6b6b6 !important">- - -</p>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <h1>******************</h1> -->
+                </div>
+            </div>
+            <div class="col-md-10">
+                <div class="row card-deck">
+                    <!-- <div class="col-md-4 col-sm-6 hr_payslip oh-payslip">
+                        <div class="oh-card">
+                            <div class="oh-card-body">
+                                <div class="stat-widget-one">
+                                    <div class="stat-icon">
+                                        <i class="fa fa-money"/>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-text">Payslips</div>
+                                        <div class="stat-digit">
+                                            <t t-esc="widget.login_employee['payslip_count']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="col-md-3 col-sm-6 hr_it_request oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 260px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/it_request.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Requisition Request</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 hr_timesheets oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 260px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/ds_timesheet.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Timesheets</h4>
+                                    <!-- <h5 class="card-text text-center">
+                                        <t t-esc="widget.login_employee['emp_timesheets']"/>
+                                    </h5> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 hr_vehicle oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 260px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important;">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/car_icon.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Vehicle Request</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 o_hr_attendance_sign_in_out_icon hr_attendance_login">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(77, 106, 60) !important;">
+                                <t t-if="widget.login_employee['attendance_state'] =='checked_out'">
+                                    <div class="">
+                                        <img class="o_hr_attendance_sign_in_out_icon" src="/hrms_dashboard/static/description/check_in.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h4 class="stat-text" style="color: #fffffffa">Check In</h4>
+                                    </div>
+                                </t>
+                                <t t-if="widget.login_employee['attendance_state'] =='checked_in'">
+                                    <div class="">
+                                        <img class="o_hr_attendance_sign_in_out_icon" src="/hrms_dashboard/static/description/check_out.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h4 class="stat-text" style="color: #fffffffa">Check out</h4>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 leave_request oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 260px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/leave_request.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Leave Request</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 convenience_request oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 260px">
+                            <div class="card-body d-flex align-items-center" style="background-color:rgb(219, 219, 219) !important">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/travel_request.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Conveyance Request</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 self_evaluation oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important ">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/level_up.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Self Evaluation</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 hr_resignation oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important ">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/resignation.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Resignation Request</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 leave_approve oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important ">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/done.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Leave Approve</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-md-3 col-sm-6 self_evaluation oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important ">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/sheet.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Manager Mark</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="col-md-3 col-sm-6 allocation_approve oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important ">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/allocate.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Leave Allocation Request</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6 attendance_approve oh-payslip oh-timesheets">
+                        <div class="card row" style="border: none; min-width: 240px">
+                            <div class="card-body d-flex align-items-center" style="background-color: rgb(219, 219, 219) !important ">
+                                <div class="col-4">
+                                    <img src="/hrms_dashboard/static/description/attendance.png" alt="Dash Board Icon" style="height: 70px; width: 70px;"/>
+                                </div>
+                                <div class="col-8 d-flex justify-content-around">
+                                    <h4 class="card-title text-center" style="color: #142351fa">Attendance Approve</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="ManagerDashboard">
+
+    </t>
+    <t t-name="EmployeeDashboard">
+        <div class="row main-section mt-4">
+            <div class="col-md-2 col-sm-2 dummy"></div>
+            <div class="col-md-4 col-lg-3">
+                <div class="hr_notification" style="background-color: #cacaca">
+                    <div class="hr_notification_head" style="background-color: #0d2e51">
+                   Upcoming Birthdays
+                    </div>
+                    <div class="col-xs-12 text-align">
+                        <t t-foreach="widget.employee_birthday" t-as="employee">
+                            <div class="col-sm-12 col-lg-12" style="padding:0;">
+                                <div class="text-color">
+                                    <div class="">
+                                        <div class="media p-3">
+                                            <a href="#" style="float: left;padding-right: 6%; pointer-events: none; cursor: default;">
+                                                <img class="align-self-center rounded-circle mr-3" alt="" t-att-src="widget.get_emp_image_url(employee[0])"/>
+                                            </a>
+                                            <div class="media-body">
+                                                <h4 class="text-color display-6" style="font-size: 15px;">
+                                                    <t t-esc="employee[1]"/>
+                                                </h4>
+                                                <p style="color: #03114a">
+                                                    <t t-esc="employee[3]"/>
+                                                </p>
+                                                <p style="color: red">
+                                                    <t t-esc="employee[2]"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="col-xs-12  hr_notification" style="padding: 0; background-color: #cacaca">
+                    <div class="col-xs-12" style="padding:0;">
+                        <div class="hr_notification_head" style="background-color: #0d2e51">
+                       Upcoming Events
+                        </div>
+                    </div>
+                    <div class="col-xs-12 text-align">
+                        <t t-foreach="widget.upcoming_events" t-as="event">
+                            <div class="col-sm-12 col-lg-12" style="padding:0;">
+                                <div class="text-color">
+                                    <div class="">
+                                        <div class="media">
+                                            <div class="media-body">
+                                                <h4 class="text-color display-6" style="font-size: 15px;">
+                                                    <t t-esc="event[0]"/>
+                                                </h4>
+                                                <p>Date : <t t-esc="event[1]"/>
+-                                                <t t-esc="event[2]"/>
+                                            </p>
+                                            <t t-if="event[3]">
+                                                <p >Venue : <t t-esc="event[3]"/>
+                                                </p>
+                                            </t>
+                                            <t t-if="event[4]">
+                                                <p >Online</p>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+        <!-- announcement modal  -->
+        <!-- Announcements Section -->
+        <div class="col-md-4 col-lg-4">
+            <div class="col-xs-12 hr_notification" style="padding: 0; background-color: #cacaca;">
+                <div class="col-xs-12" style="padding:0;">
+                    <div class="hr_notification_head" style="background-color: #0d2e51">
+                        Announcements
+                    </div>
+                </div>
+                <div class="col-xs-12 text-align">
+                    <t t-foreach="widget.announcements" t-as="announcement">
+                        <div class="col-sm-12 col-lg-12" style="padding:0;">
+                            <div class="text-color">
+                                <div class="">
+                                    <div class="media">
+                                        <div class="media-body dashboard_announcement">
+                                            <h4 class="text-color display-6" style="font-size: 15px;">
+                                                <t t-esc="announcement[0]"/>
+                                            </h4>
+                                            <h5 style="color:#600808">
+                                                <t t-esc="announcement[1]"/>
+                                            </h5>
+                                            <button type="button" class="btn btn-info rounded" t-attf-data-toggle="modal" t-attf-data-target="#announcement_modal_{{ announcement[0] }}">
+                                                See Details
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+
+        <t t-foreach="widget.announcements" t-as="announcement">
+            <div class="modal" t-att-id="'announcement_modal_' + announcement[0]">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="exampleModalLongTitle"><t t-esc="announcement[1]"/></h3>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="font-size: 1.5em;">
+                                <span aria-hidden="true">&#215;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <span style="font-size: 1.2em;"><t t-raw="announcement[2]"/></span>
+                        </div>
+                        <div class="d-flex justify-content-between modal-footer">
+                            <div>
+                                <t t-if="announcement[3] and typeof announcement[3] === 'string' and announcement[3].startsWith('JVBERi0xLj')">
+                                    <a style="color: green;" t-att-href="'data:application/pdf;base64,' + announcement[3]" download="file.pdf">Download PDF</a>
+                                </t>  
+                            </div>                          
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                        </div>
+                        <script type="text/javascript">
+                            $(document).ready(function () {
+                                var base64String = '<t t-esc="announcement[3]" />';
+                                var binaryData = atob(base64String);
+                                var blob = new Blob([binaryData], { type: 'application/pdf' });
+                    
+                                // You can use the 'blob' here as needed, for example, open it in a new window.
+                                // For simplicity, I'm using a link to download the file.
+                                var link = document.createElement('a');
+                                <!-- link.href = window.URL.createObjectURL(blob); -->
+                    
+                                // Append the link to the document body
+                                document.body.appendChild(link);
+                    
+                                // Trigger a click event to download the file
+                                link.click();
+                    
+                                // Remove the link from the document
+                                document.body.removeChild(link);
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </div>
+    <div class="row main-section">
+        <div class="col-md-2 col-sm-2 dummy custom-manager-mark"></div>
+        <div class="col-md-10 col-lg-10 col-sm-10">
+            <div class="col-xs-12 monthly_leave_trend" style="padding:0px;">
+                <div class="oh-card text-color">
+                    <div class="oh-card-body t pb-0 p-3 d-flex justify-content-center" style="background-color: #0D2E51;">
+                        <div class="text-center">
+                            <h3 class="text-center" style="color: rgb(255, 255, 255);">My Leave Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="row graph_canvas">
+                        <div class="col-md-6">
+                            <canvas class="employee_leave_count" width="400" height="200"></canvas>
+                        </div>
+                        <div class="col-md-6">
+                            <canvas class="employee_leave_pie" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+
+<t t-name="EmployeeWarning">
+    <div>
+        <p>Error : Could not find employee linked to user</p>
+        <p>Please contact system admin for the setup</p>
+    </div>
+</t>
+
+
+</templates>

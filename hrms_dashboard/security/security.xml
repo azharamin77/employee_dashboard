@@ -1,0 +1,14 @@
+<odoo>
+    <record id="category_hrms" model="ir.module.category">
+        <field name="name">HRMS Dashboard</field>
+    </record>
+    <record id="group_hrms_hr" model="res.groups">
+        <field name="name">HR Manager</field>
+        <field name="category_id" ref="category_hrms"/>
+    </record>
+    
+    <record id="group_hrms_public" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="category_hrms"/>
+    </record>
+</odoo>

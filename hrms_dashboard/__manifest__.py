@@ -1,0 +1,31 @@
+{
+    'name': " Employee Dashboard",
+    'version': '14.0.1.0.3',
+    'summary': """Employee Dashboard""",
+    'description': """ HRMS Dashboard""",
+    'category': 'Generic Modules/Human Resources',
+    'author': 'Daffodil Software Limited',
+    'company': 'Daffodil Software Limited',
+    'maintainer': 'Daffodil Software Limited',
+    'website': "https://daffodilsoft.com/",
+    'depends': ['hr', 'hr_holidays','hr_timesheet','hr_attendance','hr_timesheet_attendance',
+                'hr_recruitment','hr_resignation','event','base'],
+    'external_dependencies': {
+        'python': ['pandas'],
+    },
+    'data': [
+        'security/ir.model.access.csv',
+        'security/security.xml',
+        'report/broadfactor.xml',
+        'views/dashboard_views.xml',
+    ],
+    'icon': '/hrms_dashboard/static/description/dashboard.png',
+    'qweb': ["static/src/xml/hrms_dashboard.xml"],
+    'images': ["static/description/banner.gif"],
+    'license': "AGPL-3",
+    'installable': True,
+    'application': True,
+        'contributors': [
+        'MD Azharul Amin Mulla<https://github.com/azharul77>',
+    ],
+}
